@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import NavBar from "./components/NavBar.vue";
-import LivroListings from "./components/LivroListings.vue";
 import Footer from "./components/Footer.vue";
+import NavBar from "./components/NavBar.vue";
+import { RouterView } from "vue-router";
 </script>
 
 <template>
   <NavBar />
-  <LivroListings />
+  <RouterView />
+  <Footer />
 </template>

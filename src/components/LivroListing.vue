@@ -5,9 +5,6 @@ import { ref } from "vue";
 const props = defineProps<{
   livro: Livro;
 }>();
-
-
-
 </script>
 
 <template>
