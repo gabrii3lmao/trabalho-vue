@@ -18,9 +18,7 @@
         </div>
 
         <div class="text-green-200 text-sm flex items-center gap-1">
-          2026 — Desenvolvido com
-          <span class="text-red-400">❤️</span>
-          usando Vue 3 e Tailwind
+          2026 — Feito com ❤️ usando Vue 3 e Tailwind CSS
         </div>
       </div>
     </div>

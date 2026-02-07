@@ -12,17 +12,37 @@ const props = defineProps({
 const estanteService = new Estante();
 seedEstante(estanteService);
 
-const livros = ref(estanteService.mostrarTodos());
-const showModal = ref(false); // 2. Controle de visibilidade
+const livros = ref<Livro[]>(estanteService.mostrarTodos());
 
+const showModal = ref(false);
+const modo = ref<"create" | "edit">("create");
+const livroSelecionado = ref<Livro | null>(null);
+
+// --- REMOVER ---
 const handleRemover = (nome: string) => {
-  if (estanteService.removerLivro(nome)) {
-    livros.value = [...estanteService.mostrarTodos()];
-  }
+  estanteService.removerLivro(nome);
+  livros.value = [...estanteService.mostrarTodos()];
 };
 
+// --- CRIAR ---
 const handleCriarLivro = (novoLivro: Livro) => {
   estanteService.adicionarLivro(novoLivro);
+  livros.value = [...estanteService.mostrarTodos()];
+};
+
+// --- EDITAR ---
+const handleEditarLivro = (livro: Livro) => {
+  livroSelecionado.value = livro;
+  modo.value = "edit";
+  showModal.value = true;
+};
+
+const handleAtualizarLivro = (payload: {
+  nomeOriginal: string;
+  livroAtualizado: Livro;
+}) => {
+  estanteService.editarLivro(payload.nomeOriginal, payload.livroAtualizado);
+
   livros.value = [...estanteService.mostrarTodos()];
 };
 </script>
@@ -36,7 +56,11 @@ const handleCriarLivro = (novoLivro: Livro) => {
 
       <div class="flex justify-center mb-8">
         <button
-          @click="showModal = true"
+          @click="
+            modo = 'create';
+            livroSelecionado = null;
+            showModal = true;
+          "
           class="bg-green-700 text-white px-6 py-2 rounded-lg hover:bg-green-800 transition shadow-md"
         >
           + Adicionar Novo Livro
@@ -49,13 +73,17 @@ const handleCriarLivro = (novoLivro: Livro) => {
           :key="livro.nome"
           :livro="livro"
           @remover="handleRemover"
+          @editar="handleEditarLivro"
         />
       </div>
 
       <CreateView
         v-if="showModal"
+        :modo="modo"
+        :livro="livroSelecionado ?? undefined"
         @close="showModal = false"
-        @submit="handleCriarLivro"
+        @create="handleCriarLivro"
+        @edit="handleAtualizarLivro"
       />
 
       <div v-if="livros.length === 0" class="text-center text-gray-500 py-10">

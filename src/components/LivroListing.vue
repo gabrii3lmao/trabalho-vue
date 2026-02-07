@@ -1,46 +1,41 @@
 <script setup lang="ts">
 import type { Livro } from "@/services/EstanteClass";
-import { ref } from "vue";
 
-const props = defineProps<{
+defineProps<{
   livro: Livro;
+}>();
+
+defineEmits<{
+  (e: "editar", livro: Livro): void;
+  (e: "remover", nome: string): void;
 }>();
 </script>
 
 <template>
-  <div
-    class="group bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden"
-  >
-    <div class="p-5">
-      <div class="flex justify-between items-center mb-3">
-        <span
-          class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider bg-green-50 text-green-600 rounded"
-        >
+  <div class="bg-white rounded-xl shadow-md relative">
+    <div class="p-4">
+      <div class="mb-6">
+        <div class="text-gray-600 my-2">
           {{ livro.categoria }}
-        </span>
-        <span class="text-xx font-semibold text-gray-500">
-          Ano de Lançamento: {{ livro.dataLancamento }}
-        </span>
-      </div>
-
-      <div class="mb-4">
-        <h3
-          class="text-xl font-bold text-gray-800 group-hover:text-green-700 transition-colors"
-        >
+        </div>
+        <h3 class="text-xl font-bold text-gray-800">
           {{ livro.nome }}
         </h3>
         <p class="text-sm text-green-600 font-medium">por {{ livro.autor }}</p>
       </div>
 
       <div class="mb-6">
-        <p class="text-gray-700 text-sm leading-relaxed line-clamp-4 italic">
+        <p class="text-gray-700 text-sm leading-relaxed line-clamp-5 italic">
           "{{ livro.descricao }}"
         </p>
       </div>
+      <h3 class="text-gray-700 mb-2">
+        Ano de lançamento: {{ livro.dataLancamento }}
+      </h3>
 
-      <div class="border-t border-gray-50 pt-4 flex justify-end gap-3">
+      <div class="flex justify-end gap-3">
         <button
-          @click="$emit('editar', livro.nome)"
+          @click="$emit('editar', livro)"
           class="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
           title="Editar livro"
         >
